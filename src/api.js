@@ -4,8 +4,14 @@ const newsApi = axios.create({
   baseURL: 'https://ncnews.vercel.app/api'
 });
 
-export const fetchArticles = (topic, sortBy, limit = 50) => {
-  return newsApi.get('/articles', { params: { topic , sortBy, limit} })
+export const fetchArticles = (topic, sort_by) => {
+  const sortDesc = ['votes', 'comment_count', 'created_at'];
+  return newsApi.get('/articles', { params: { 
+    topic , 
+    sort_by, 
+    limit: 50, 
+    order: sortDesc.includes(sort_by) ? 'desc' : 'asc'
+  }})
   .then(res => res.data);
 };
 
