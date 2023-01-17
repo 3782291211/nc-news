@@ -4,12 +4,13 @@ const newsApi = axios.create({
   baseURL: 'https://ncnews.vercel.app/api'
 });
 
-export const fetchArticles = (topic, sort_by, order, limit = 30) => {
+export const fetchArticles = (topic, sort_by, order, page, limit) => {
   return newsApi.get('/articles', { params: { 
     topic, 
     sort_by, 
     order,
-    limit 
+    page,
+    limit
   }})
   .then(res => res.data);
 };
