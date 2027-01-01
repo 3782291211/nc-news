@@ -2,7 +2,6 @@ import axios from "axios";
 
 const newsApi = axios.create({
   baseURL: "https://ncnews.vercel.app/api",
-  //baseURL: 'https://ncnews.vercel.app/api'
 });
 
 export const fetchArticles = (topic, sort_by, order, page, limit, author) => {
